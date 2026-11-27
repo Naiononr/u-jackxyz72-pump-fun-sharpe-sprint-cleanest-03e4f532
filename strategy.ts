@@ -119,23 +119,27 @@ export interface Params {
   maxScouts: number;
 }
 
-// v1 settings: deliberately small and tight. Tuned by replay on the dev window;
-// see BUILD_LOG.md. The final window is 6h of fresh coins, so flat regions of
-// the parameter grid were preferred over a sharp dev-window optimum.
+// v2 settings: selective long-window entry + boosted scouts. Round-1 replay
+// showed a short 45-slot window buys tops that fade (10/67 wins, net -0.128
+// SOL); a 120-slot window on curves aged >= 1500 slots with the run-up capped
+// at 15% trades far less often but loses far less (net -0.034 SOL, dd 0.43%,
+// 37 coins / 24h). Because the final window is only 6h, the selective entry
+// alone lands near the 20-coin guardrail, so scouts start earlier (pace 0.33)
+// and run two at a time to top the coin count up safely. See BUILD_LOG.md.
 export const DEFAULT_PARAMS: Params = {
-  window: 45,
+  window: 120,
   minNetSol: 0.4,
   minBuys: 5,
   minBuyers: 6,
-  minPriceUp: 0.04,
-  maxPriceUp: 0.6,
+  minPriceUp: 0,
+  maxPriceUp: 0.15,
   accel: 1.5,
   nearHigh: 0.97,
   maxBuyerShare: 0.35,
   maxSellShare: 0.4,
   minRqSol: 5,
   maxRqSol: 45,
-  minAge: 800,
+  minAge: 1500,
   stakeSol: 0.09,
   initialSol: 0.03,
   addSol: 0.03,
@@ -144,8 +148,8 @@ export const DEFAULT_PARAMS: Params = {
   addNetSol: 0.2,
   minBuySol: 0.01,
   buySlipBps: 800,
-  stopLoss: 0.08,
-  takeProfit: 0.15,
+  stopLoss: 0.06,
+  takeProfit: 0.12,
   trail: 0.12,
   trailArm: 0.08,
   fadeWindow: 20,
@@ -157,11 +161,11 @@ export const DEFAULT_PARAMS: Params = {
   maxEntries: 1,
   maxMain: 5,
   maxExposureSol: 0.45,
-  targetCoins: 25,
+  targetCoins: 30,
   paceSecs: 21600,
-  scoutAfter: 0.5,
+  scoutAfter: 0.33,
   scoutSol: 0.02,
-  maxScouts: 1,
+  maxScouts: 2,
 };
 
 const LAMPORTS = 1e9;

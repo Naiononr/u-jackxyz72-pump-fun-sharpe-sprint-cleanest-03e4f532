@@ -5,9 +5,12 @@
 //
 // The bot trades for hourly Sharpe ratio, not PnL: small stakes (0.03 SOL
 // first buys, 0.09 SOL max per coin, 0.45 SOL total exposure), tight exits
-// (8% stop, 15% take-profit, 12% trailing stop), and entries only on mature
-// curves with broad-based, accelerating buy inflow. See strategy.ts and
-// BUILD_LOG.md for the full design and the dev-window replay numbers.
+// (6% stop, 12% take-profit, 12% trailing stop), and entries only on mature
+// curves (aged >= 1500 slots) with broad-based, accelerating buy inflow over
+// a 120-slot window and the run-up capped at 15% — buying the trend before
+// it is exhausted, not its top. Two tiny scout positions top the distinct-
+// coin count up toward the 20-coin guardrail when the main signal runs dry.
+// See strategy.ts and BUILD_LOG.md for the full design and replay numbers.
 
 import { runBot } from './vendor/makefun-bot.ts';
 import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
